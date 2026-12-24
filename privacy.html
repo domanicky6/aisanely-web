@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://aisanely.goatcounter.com; connect-src 'self' https://aisanely.goatcounter.com; font-src 'self'; media-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<link rel="canonical" href="https://aisanely.com/privacy.html">
 <title>Privacy · AI Sanely</title>
 <meta name="description" content="What we know about you? Almost nothing. No sign-up, no cookies. What your browser stores, how free PDFs via Instagram work and where the site runs.">
 <meta property="og:title" content="Privacy: what do we know about you? Almost nothing.">
@@ -23,7 +25,7 @@
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/ui.css">
 <style>
-.beta-bar{background:#C62828;color:#FFFFFF;text-align:center;font:600 13px/1.4 Montserrat,system-ui,sans-serif;padding:6px 16px}
+.beta-bar{background:#FFF3CF;color:#17153B;text-align:center;font:600 13px/1.4 Montserrat,system-ui,sans-serif;padding:6px 16px;border-bottom:1px solid #EBD9A2}.beta-bar a{color:inherit;font-weight:800}
 .facts{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .fact{border-radius:20px;padding:1.3rem;border:3px solid var(--ink);display:flex;flex-direction:column;gap:.45rem}
 .fact .e{font-size:2.1rem;line-height:1}
@@ -47,7 +49,7 @@ html:not(.stats-on) [data-stats="on"],html.stats-on [data-stats="off"]{display:n
 <script src="assets/stats.js"></script>
 </head>
 <body>
-<div class="beta-bar" role="note">This site is in beta. We are still working on it.</div>
+<div class="beta-bar" role="note">This site is in beta and we keep improving it. Idea or mistake? <a href="mailto:info@aisanely.com">info@aisanely.com</a></div>
 <header id="site-header"></header>
 <main id="main">
 
@@ -88,6 +90,7 @@ html:not(.stats-on) [data-stats="on"],html.stats-on [data-stats="off"]{display:n
       <li><span class="e" aria-hidden="true">🔊</span><span><b>Game settings</b><small>Sound, larger text and calm mode.</small><span class="have" data-key="aisanely-games-prefs"></span></span></li>
       <li><span class="e" aria-hidden="true">✅</span><span><b>Ticked-off steps</b><small>Which of the 7 steps on the Start here page you’ve done.</small><span class="have" data-key="aisanely-7days"></span></span></li>
       <li><span class="e" aria-hidden="true">🔠</span><span><b>Larger text</b><small>Whether you turned on the A+ button.</small><span class="have" data-key="aisanely-big"></span></span></li>
+      <li><span class="e" aria-hidden="true">💬</span><span><b>Ludko the helper</b><small>That it already offered you help once, so it does not bother you again.</small><span class="have" data-key="aisanely-guide"></span></span></li>
     </ul>
     <button type="button" class="btn" id="wipe">🗑 Delete everything the site remembers</button>
     <p id="wipeMsg" aria-live="polite"></p>
@@ -134,7 +137,7 @@ html:not(.stats-on) [data-stats="on"],html.stats-on [data-stats="off"]{display:n
     <h2>Questions?</h2>
     <div class="prose">
       <p>Send us a message on Instagram <a href="https://www.instagram.com/aisanely/">@aisanely</a>. If anything here changes, we’ll update this page and the date below.</p>
-      <p class="upd">Last updated 20 Nov 2026.</p>
+      <p class="upd">Last updated 24 Dec 2026.</p>
     </div>
   </div>
 </section>
@@ -144,7 +147,7 @@ html:not(.stats-on) [data-stats="on"],html.stats-on [data-stats="off"]{display:n
 <script src="assets/ui.js"></script>
 <script>
 (function () {
-  var KEYS = ['aisanely-games-v1', 'aisanely-games-prefs', 'aisanely-7days', 'aisanely-big'];
+  var KEYS = ['aisanely-games-v1', 'aisanely-games-prefs', 'aisanely-7days', 'aisanely-big', 'aisanely-guide'];
   function has(k) { try { return localStorage.getItem(k) !== null; } catch (e) { return false; } }
   function show() {
     Array.prototype.forEach.call(document.querySelectorAll('.have'), function (el) {
@@ -171,5 +174,6 @@ html:not(.stats-on) [data-stats="on"],html.stats-on [data-stats="off"]{display:n
   show();
 })();
 </script>
+<script src="assets/guide.js" defer></script>
 </body>
 </html>
