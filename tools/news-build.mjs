@@ -259,7 +259,7 @@ function head({ title, desc, canonical, ogType, ogImage, ogAlt, jsonld }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://aisanely.goatcounter.com; connect-src 'self' https://aisanely.goatcounter.com; font-src 'self'; media-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://aisanely.goatcounter.com; connect-src 'self' https://aisanely.goatcounter.com; font-src 'self'; media-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 ${MARK}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
