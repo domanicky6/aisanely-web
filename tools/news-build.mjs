@@ -215,7 +215,7 @@ function related(p) {
 }
 
 // ---------- shared page parts ----------
-const CSS = `.beta-bar{background:#C62828;color:#FFFFFF;text-align:center;font:600 13px/1.4 Montserrat,system-ui,sans-serif;padding:6px 16px}
+const CSS = `.beta-bar{background:#FFF3CF;color:#17153B;text-align:center;font:600 13px/1.4 Montserrat,system-ui,sans-serif;padding:6px 16px;border-bottom:1px solid #EBD9A2}.beta-bar a{color:inherit;font-weight:800}
 .nv-hero{padding:3rem 0 2.5rem;background:var(--bg)}
 .nv-hero h1{margin:.6rem 0 0;font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;font-weight:900;letter-spacing:-.02em;max-width:52rem;overflow-wrap:anywhere}
 .nv-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;font-size:.95rem;color:var(--mut)}
@@ -259,6 +259,7 @@ function head({ title, desc, canonical, ogType, ogImage, ogAlt, jsonld }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://aisanely.goatcounter.com; connect-src 'self' https://aisanely.goatcounter.com; font-src 'self'; media-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 ${MARK}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -290,7 +291,7 @@ ${JSON.stringify(jsonld, null, 1).replace(/</g, '\\u003c')}
 <script src="../assets/stats.js"></script>
 </head>
 <body data-root="../">
-<div class="beta-bar" role="note">This site is in beta. We are still working on it.</div>
+<div class="beta-bar" role="note">This site is in beta and we keep improving it. Idea or mistake? <a href="mailto:info@aisanely.com">info@aisanely.com</a></div>
 <header id="site-header"></header>
 <main id="main">
 `;
@@ -298,6 +299,7 @@ ${JSON.stringify(jsonld, null, 1).replace(/</g, '\\u003c')}
 const FOOT = (extra = '') => `</main>
 <footer id="site-footer"></footer>
 <script src="../assets/ui.js"></script>
+<script src="../assets/guide.js" defer></script>
 ${extra}</body>
 </html>
 `;
